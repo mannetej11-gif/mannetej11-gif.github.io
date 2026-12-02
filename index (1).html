@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manne Teja – AI/ML &amp; Full-Stack Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#EAF0FF;--ink:#0B1530;--mute:#41507A;--panel:rgba(255,255,255,.72);--line:rgba(11,21,48,.18);--acc:#2B4EFF;--accink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070C1C;--ink:#EEF2FF;--mute:#A5B2D6;--panel:rgba(14,22,48,.66);--line:rgba(190,205,255,.22);--acc:#8CA2FF;--accink:#070C1C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070C1C;--ink:#EEF2FF;--mute:#A5B2D6;--panel:rgba(14,22,48,.66);--line:rgba(190,205,255,.22);--acc:#8CA2FF;--accink:#070C1C;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.slide{position:absolute;inset:0;overflow-y:auto;display:flex;align-items:center;padding:64px 56px 64px 22px;
+opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7%) scale(.96);filter:blur(10px);
+transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s,visibility 0s .8s}
+.slide.past{transform:translateY(-7%) scale(.96)}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;filter:none;transition-delay:.12s,.12s,.12s,0s}
+.in{width:100%;max-width:900px;margin:auto}
+.rise{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .7s}
+.on .rise{opacity:1;transform:none}
+.on .rise:nth-child(2){transition-delay:.3s}.on .rise:nth-child(3){transition-delay:.42s}.on .rise:nth-child(4){transition-delay:.54s}.on .rise:nth-child(5){transition-delay:.66s}
+h1{font-size:clamp(46px,12vw,118px);font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(30px,6vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.lead{font-size:clamp(17px,2.6vw,22px);color:var(--mute);max-width:30em;margin:18px 0 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:600 15px "Public Sans",sans-serif;background:var(--panel);cursor:pointer;backdrop-filter:blur(8px)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel h3{font-size:22px}.m{color:var(--mute);font-size:14px;margin:4px 0 8px}
+ul{margin:6px 0;padding-left:20px}li{margin:5px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;perspective:900px}
+.card{transform-style:preserve-3d;transition:transform .15s,box-shadow .3s;will-change:transform}
+.card p{color:var(--mute);font-size:15px;margin:8px 0}
+.tag{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tag span{font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+.bd{font-size:12.5px;font-weight:600;color:var(--acc);display:block;margin-bottom:4px}
+.lk{display:flex;gap:16px;font-weight:600;font-size:14.5px;margin-top:10px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.sk b{display:block;margin-bottom:4px}.sk span{color:var(--mute);font-size:15px}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+#dots button{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;padding:0;cursor:pointer;transition:transform .3s,background .3s}
+#dots button.on{background:var(--acc);border-color:var(--acc);transform:scale(1.5)}
+#top{position:fixed;left:18px;top:calc(env(safe-area-inset-top,0px) + 14px);font:800 17px "Bricolage Grotesque",sans-serif;z-index:5;color:var(--ink)}
+#hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);font-size:13px;color:var(--mute);z-index:5;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="top">Manne Teja</div>
+<main>
+<section class="slide on" data-shape="0" data-col="#4F6BFF"><div class="in">
+<h1 class="rise">Manne<br>Teja</h1>
+<p class="lead rise">I build AI and full-stack applications. Co-author of an IEEE-accepted paper on NLP-based news similarity, seeking internships in AI/ML, data analytics and software engineering.</p>
+<div class="btns rise"><a class="btn p" href="mailto:mannetej11@gmail.com">Email me</a><a class="btn" href="https://github.com/mannetej11-gif" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/manne-saiteja-a22507348" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+
+<section class="slide" data-shape="1" data-col="#12B886"><div class="in">
+<h2 class="rise">Experience</h2>
+<div class="panel rise"><h3>Infosys Springboard Virtual Internship 7.1</h3>
+<div class="m">Intern, Healthcare CRM (VitalLead / SalesGenie AI) · 2026</div>
+<ul><li>Built a full-stack healthcare CRM: Flask and SQLite backend on Railway, React frontend on Vercel.</li>
+<li>Added JWT login, patient scoring, lead intelligence, AI email generation, call intelligence and pipeline analytics.</li>
+<li>Fixed authentication bugs, merged milestone modules and polished the interface with mentor feedback.</li></ul></div>
+<p class="m rise">B.Tech in Information Technology, Vardhaman College of Engineering, Hyderabad (2023–2027), CGPA 8.26.</p>
+</div></section>
+
+<section class="slide" data-shape="2" data-col="#FF6B9A"><div class="in">
+<h2 class="rise">AI projects</h2>
+<div class="cards rise">
+<article class="panel card"><span class="bd">Live demo</span><h3>Hydro-TGT: Blockchain Fraud Detection</h3>
+<p>GraphSAGE learns from the transaction graph and a Temporal Transformer learns from timing, to flag fraudulent transactions.</p>
+<div class="tag"><span>PyTorch</span><span>GNN</span><span>Transformer</span><span>Streamlit</span></div>
+<div class="lk"><a href="https://hydro-tgt-blockchain-fraud-de.streamlit.app" target="_blank" rel="noopener">Open demo</a><a href="https://github.com/mannetej11-gif/Hydro-TGT-Blockchain-Fraud-Detection" target="_blank" rel="noopener">Code</a></div></article>
+<article class="panel card"><span class="bd">IEEE accepted</span><h3>News Similarity Analyzer</h3>
+<p>Compares news articles by meaning using SBERT sentence embeddings and cosine similarity. Accepted at an IEEE conference in March 2026.</p>
+<div class="tag"><span>Python</span><span>SBERT</span><span>NLP</span></div></article>
+</div></div></section>
+
+<section class="slide" data-shape="3" data-col="#F5A524"><div class="in">
+<h2 class="rise">Apps and data</h2>
+<div class="cards rise">
+<article class="panel card"><h3>VitalLead CRM</h3><p>AI-assisted lead scoring, email drafting and call insights for healthcare sales.</p><div class="tag"><span>Flask</span><span>React</span><span>JWT</span></div></article>
+<article class="panel card"><h3>Retail Sales Analysis</h3><p>Six-sheet Excel dashboard: KPIs, RFM segments, churn and time-series trends.</p><div class="tag"><span>Python</span><span>SQL</span><span>Excel</span></div></article>
+<article class="panel card"><h3>Smart Clothes Retractor</h3><p>Arduino clothesline that pulls clothes in the moment its rain sensor trips.</p><div class="tag"><span>Arduino</span><span>IoT</span></div></article>
+</div>
+<p class="m rise">Also built: SentiScope, MediVault, ReliefTrack and Job Match Tool. See all on <a href="https://github.com/mannetej11-gif" target="_blank" rel="noopener">GitHub</a>.</p>
+</div></section>
+
+<section class="slide" data-shape="4" data-col="#8B5CF6"><div class="in">
+<h2 class="rise">Skills</h2>
+<div class="panel rise"><div class="sk">
+<div><b>Languages</b><span>Python, Java, C, C++, SQL</span></div>
+<div><b>AI / ML</b><span>NLP, sentence transformers, GNNs, Transformers, Pandas</span></div>
+<div><b>Web and backend</b><span>React, Node.js, Express, Flask, REST APIs, Tailwind CSS</span></div>
+<div><b>Databases</b><span>MySQL, MongoDB, SQLite, Firebase</span></div>
+<div><b>Cloud and tools</b><span>AWS, Git, GitHub, Postman, Railway, Vercel, Figma</span></div>
+<div><b>Certifications</b><span>AWS Cloud Practitioner · Cisco CCNA · NPTEL Java (Elite, 83%) · Data Science with Python</span></div>
+</div></div>
+<p class="m rise">179+ problems solved on LeetCode; active on CodeChef.</p>
+</div></section>
+
+<section class="slide" data-shape="5" data-col="#4F6BFF"><div class="in">
+<h2 class="rise">Let’s talk</h2>
+<p class="lead rise">I’m open to winter internships and entry-level roles. Email is the fastest way to reach me.</p>
+<div class="btns rise"><a class="btn p" href="mailto:mannetej11@gmail.com">mannetej11@gmail.com</a><a class="btn" href="tel:+919014244718">Call +91 90142 44718</a><a class="btn" href="https://linkedin.com/in/manne-saiteja-a22507348" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+</main>
+<nav id="dots" aria-label="Slides"></nav>
+<div id="hint">Swipe, scroll or use arrow keys</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll(".slide")),D=document.getElementById("dots"),cur=0,lock=false;
+S.forEach(function(s,i){var b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1));b.onclick=function(){go(i)};D.appendChild(b)});
+var gl=null;
+function go(i){if(i<0||i>=S.length||i===cur)return;cur=i;S.forEach(function(s,k){s.classList.toggle("on",k===i);s.classList.toggle("past",k<i)});
+[].forEach.call(D.children,function(b,k){b.classList.toggle("on",k===i)});S[i].scrollTop=0;document.getElementById("hint").style.opacity=i?0:1;if(gl)gl.set(i)}
+function can(d,el){return d>0?el.scrollTop+el.clientHeight>=el.scrollHeight-4:el.scrollTop<=4}
+function step(d){if(lock||!can(d,S[cur]))return;lock=true;go(cur+d);setTimeout(function(){lock=false},850)}
+addEventListener("wheel",function(e){if(Math.abs(e.deltaY)>25)step(e.deltaY>0?1:-1)},{passive:true});
+addEventListener("keydown",function(e){if(/ArrowDown|PageDown| |ArrowRight/.test(e.key))step(1);if(/ArrowUp|PageUp|ArrowLeft/.test(e.key))step(-1)});
+var y0=0;addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",function(e){var dy=e.changedTouches[0].clientY-y0;if(Math.abs(dy)>60)step(dy<0?1:-1)},{passive:true});
+go(0);D.children[0].classList.add("on");
+[].forEach.call(document.querySelectorAll(".card"),function(c){
+c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="rotateY("+x*14+"deg) rotateX("+-y*14+"deg) translateZ(8px)"});
+c.addEventListener("pointerleave",function(){c.style.transform=""})});
+
+try{
+var N=2744,R=Math.random,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var cv=document.getElementById("gl"),rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=7;
+var pos=new Float32Array(N*3),spd=new Float32Array(N),T=[];
+for(var i=0;i<N;i++){spd[i]=.02+R()*.06}
+function mk(f){var a=new Float32Array(N*3);for(var i=0;i<N;i++){var p=f(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a}
+T[0]=mk(function(i){var k=i+.5,ph=Math.acos(1-2*k/N),th=Math.PI*(1+Math.sqrt(5))*k,r=2.4;return[r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)]});
+T[1]=mk(function(i){var t=i/N*Math.PI*2,j=.18;return[(2+Math.cos(3*t))*Math.cos(2*t)*.75+(R()-.5)*j,(2+Math.cos(3*t))*Math.sin(2*t)*.75+(R()-.5)*j,Math.sin(3*t)*1.2+(R()-.5)*j]});
+T[2]=mk(function(i){var s=i%2,y=(i/N-.5)*7,a=y*2.2+s*Math.PI;return[1.5*Math.cos(a)+(R()-.5)*.15,y,1.5*Math.sin(a)+(R()-.5)*.15]});
+T[3]=mk(function(i){var n=14,x=i%n,y=Math.floor(i/n)%n,z=Math.floor(i/(n*n));return[(x-6.5)*.36,(y-6.5)*.36,(z-6.5)*.36]});
+T[4]=mk(function(i){var r=Math.pow(R(),.6)*3.4,a=r*2.2+(i%3)*2.094;return[r*Math.cos(a)+(R()-.5)*.3,(R()-.5)*.35*(1+r*.2),r*Math.sin(a)+(R()-.5)*.3]});
+T[5]=mk(function(i){var k=i+.5,ph=Math.acos(1-2*k/N),th=Math.PI*(1+Math.sqrt(5))*k,r=i%2?1.4:2.8;return[r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)]});
+pos.set(T[0]);for(i=0;i<N*3;i++)pos[i]*=R()*6;
+var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+var m=new THREE.PointsMaterial({size:.055,color:new THREE.Color(S[0].dataset.col),transparent:true,opacity:.9,depthWrite:false});
+var pts=new THREE.Points(g,m),grp=new THREE.Group();grp.add(pts);sc.add(grp);
+var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),new THREE.MeshBasicMaterial({color:m.color.clone(),wireframe:true,transparent:true,opacity:.35}));grp.add(core);
+var tgt=0,tc=new THREE.Color(S[0].dataset.col),mx=0,my=0,mob;
+function size(){var w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;mob=w<700;cam.position.z=mob?10:7.5;grp.position.x=mob?0:2.2;grp.position.y=mob?1.6:0;cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
+addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+gl={set:function(i){tgt=i;tc.set(S[i].dataset.col)}};
+var cl=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);var t=cl.getElapsedTime(),a=g.attributes.position.array,b=T[tgt];
+for(var i=0;i<N*3;i++){a[i]+=(b[i]-a[i])*(reduce?1:spd[(i/3)|0])}
+g.attributes.position.needsUpdate=true;
+m.color.lerp(tc,.05);core.material.color.copy(m.color);
+if(!reduce){grp.rotation.y=t*.18+mx*.9;grp.rotation.x=my*.5+Math.sin(t*.3)*.1;core.rotation.y=-t*.5;core.rotation.x=t*.3;core.scale.setScalar(1+Math.sin(t*1.5)*.06)}
+rd.render(sc,cam)})();
+}catch(e){gl=null}
+})();
+</script></body></html>
